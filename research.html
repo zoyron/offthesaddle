@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Research — Off The Saddle</title>
+  <meta name="description" content="Field studies on unplated brass, village craft clusters, vernacular architecture and slow textiles — the research behind Off The Saddle." />
+  <meta name="theme-color" content="#f3f1ed" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="cursor.css" />
+
+  <style>
+    :root {
+      --paper-bg: #f3f1ed;
+      --ink-dark: #252724;
+      --ink-muted: #787a74;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background-color: var(--paper-bg);
+      color: var(--ink-dark);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 1px solid var(--ink-dark);
+      outline-offset: 4px;
+    }
+
+    /* Tactile Paper Grain & Subtle Vertical Center Fold Crease */
+    .paper-surface {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 32px;
+      background:
+        linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.25) 0%,
+          rgba(0, 0, 0, 0.015) 31.8%,
+          rgba(0, 0, 0, 0.045) 32.3%,
+          rgba(255, 255, 255, 0.45) 32.7%,
+          rgba(0, 0, 0, 0.01) 65%,
+          rgba(0, 0, 0, 0.025) 100%
+        ),
+        radial-gradient(circle at 50% 45%, #f7f6f3 0%, #ebe9e4 100%);
+    }
+
+    .paper-surface::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.28;
+      z-index: 1;
+      background-image: radial-gradient(rgba(37, 39, 36, 0.14) 0.5px, transparent 0.5px);
+      background-size: 4px 4px;
+    }
+
+    /* Minimal Top Navigation */
+    .top-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: 24px 34px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 20;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .brand-mark img {
+      height: 26px;
+      width: auto;
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      flex-wrap: nowrap;
+      white-space: nowrap;
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .nav-links a {
+      color: var(--ink-dark);
+      text-decoration: none;
+      opacity: 0.72;
+      transition: opacity 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      opacity: 1;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* Center Editorial Stack */
+    .research-center {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      max-width: 96vw;
+    }
+
+    .note-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      max-width: 92vw;
+      transition: opacity 0.22s ease, transform 0.35s var(--ease);
+    }
+
+    .note-block.is-swapping {
+      opacity: 0;
+      transform: translate3d(0, 5px, 0);
+    }
+
+    .note-label {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1rem, 1.55vw, 1.4rem);
+      font-weight: 500;
+      line-height: 1.25;
+      color: #5f615b;
+      letter-spacing: 0.006em;
+      text-wrap: balance;
+    }
+
+    .note-sub {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(0.82rem, 1.1vw, 1rem);
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-dark);
+      text-wrap: balance;
+    }
+
+    /* Giant Centered Editorial Wordmark */
+    .giant-wordmark {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(3rem, 10.5vw, 11.5rem);
+      line-height: 0.94;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      color: var(--ink-dark);
+      margin: clamp(18px, 3vh, 34px) 0;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    /* Floating Embroidered-Patch Style Stickers */
+    .patch-sticker {
+      position: fixed;
+      z-index: 6;
+      pointer-events: auto;
+      background: none;
+      border: none;
+      padding: 0;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.16));
+      /* parallax drives `translate`; hover drives `transform` — they no longer overwrite each other */
+      translate: var(--px, 0px) var(--py, 0px);
+      transition: transform 0.35s var(--ease), translate 0.7s var(--ease);
+    }
+
+    .patch-sticker svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .patch-sticker:hover,
+    .patch-sticker:focus-visible {
+      transform: scale(1.08) rotate(3deg);
+    }
+
+    .patch-sticker:active {
+      transform: scale(0.97) rotate(1deg);
+    }
+
+    .patch-top-right {
+      top: 15%;
+      right: 11%;
+      width: clamp(92px, 9.5vw, 136px);
+    }
+
+    .patch-bottom-left {
+      bottom: 8%;
+      left: 11%;
+      width: clamp(86px, 8.8vw, 126px);
+    }
+
+    @media (max-width: 400px) {
+      .top-nav {
+        flex-wrap: wrap;
+        row-gap: 12px;
+      }
+      .nav-links {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .paper-surface {
+        padding-top: 120px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .patch-sticker { translate: none; transition: transform 0.2s ease; }
+      .note-block { transition: none; }
+    }
+
+    @media (max-width: 768px) {
+      .top-nav {
+        padding: 18px 20px;
+      }
+      .brand-mark img {
+        height: 18px;
+      }
+      .nav-links {
+        gap: 11px;
+        font-size: 9.5px;
+        letter-spacing: 0.06em;
+      }
+      .giant-wordmark {
+        font-size: clamp(2.2rem, 10vw, 4rem);
+        white-space: normal;
+      }
+      .patch-top-right {
+        top: 12%;
+        right: 6%;
+        width: 78px;
+      }
+      .patch-bottom-left {
+        bottom: 6%;
+        left: 6%;
+        width: 74px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="paper-surface" id="paperSurface">
+    <header class="top-nav">
+      <a href="index.html" class="brand-mark" aria-label="Off The Saddle — home">
+        <img src="logo-tight.png" alt="Off The Saddle" width="701" height="125" />
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="research.html" class="active" aria-current="page">Research</a>
+        <a href="about.html">About</a>
+      </nav>
+    </header>
+
+    <button class="patch-sticker patch-top-right" id="patchTopRight" data-parallax="18" aria-label="Next field note" title="Next field note">
+      <svg viewBox="0 0 140 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M18 106 C34 108, 48 98, 56 86 C76 88, 102 76, 118 46 C124 34, 126 20, 120 14 C112 10, 98 20, 86 30 C74 38, 62 46, 56 58 C46 72, 34 86, 14 94 C8 96, 10 104, 18 106 Z"
+              fill="#6b6f56" stroke="#2d3024" stroke-width="4.5" stroke-linejoin="round"/>
+        <path d="M18 106 C34 108, 48 98, 56 86 C76 88, 102 76, 118 46 C124 34, 126 20, 120 14 C112 10, 98 20, 86 30 C74 38, 62 46, 56 58 C46 72, 34 86, 14 94 C8 96, 10 104, 18 106 Z"
+              stroke="#c9c39b" stroke-width="1.5" stroke-dasharray="3 2"/>
+        <path d="M62 62 C82 54, 102 40, 116 22" stroke="#2d3024" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M66 70 C84 64, 100 52, 112 36" stroke="#2d3024" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M68 78 C82 74, 94 66, 104 52" stroke="#2d3024" stroke-width="2.5" stroke-linecap="round"/>
+        <text x="58" y="83" fill="#23261c" font-family="Inter, sans-serif" font-weight="700" font-size="13" transform="rotate(-14 58 83)">OTS</text>
+      </svg>
+    </button>
+
+    <section class="research-center" aria-live="polite">
+      <div class="note-block">
+        <span class="note-label" id="topLabel">Field Studies, Materials &amp; Craft Clusters</span>
+        <span class="note-sub" id="topSub">WESTERN INDIA · UNPLATED BRASS</span>
+      </div>
+
+      <h1 class="giant-wordmark">RESEARCH</h1>
+
+      <div class="note-block">
+        <span class="note-label" id="bottomLabel">Vernacular Architecture &amp; Slow Textiles</span>
+        <span class="note-sub" id="bottomSub">PATINA · HAND-STITCHED FORMS</span>
+      </div>
+    </section>
+
+    <button class="patch-sticker patch-bottom-left" id="patchBottomLeft" data-parallax="-14" aria-label="Next field note" title="Next field note">
+      <svg viewBox="0 0 130 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g transform="rotate(24 65 60)">
+          <rect x="22" y="24" width="84" height="66" rx="6" fill="#ebe3cf" stroke="#3a3328" stroke-width="3.5"/>
+          <rect x="25" y="27" width="78" height="60" rx="4" stroke="#8c7d65" stroke-width="1.2" stroke-dasharray="3 2"/>
+          <path d="M26 42 L102 42" stroke="#3a3328" stroke-width="2.2"/>
+          <path d="M26 54 L102 54" stroke="#3a3328" stroke-width="2"/>
+          <path d="M26 66 L102 66" stroke="#3a3328" stroke-width="2"/>
+          <path d="M26 77 L102 77" stroke="#3a3328" stroke-width="2"/>
+          <path d="M36 35 C46 31, 56 38, 68 33 C76 30, 84 36, 92 34" stroke="#3a3328" stroke-width="2" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </button>
+  </main>
+
+  <script src="cursor.js"></script>
+  <script>
+    // Patch parallax: the mouse sets two CSS variables; CSS eases them (see .patch-sticker).
+    const patches = document.querySelectorAll(".patch-sticker");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduced) {
+      window.addEventListener("pointermove", (e) => {
+        if (e.pointerType === "touch") return;
+        const nx = (e.clientX / window.innerWidth - 0.5) * 2;
+        const ny = (e.clientY / window.innerHeight - 0.5) * 2;
+        patches.forEach((patch) => {
+          const depth = Number(patch.dataset.parallax || 12);
+          patch.style.setProperty("--px", `${(nx * depth).toFixed(1)}px`);
+          patch.style.setProperty("--py", `${(ny * depth).toFixed(1)}px`);
+        });
+      }, { passive: true });
+    }
+
+    const studySets = [
+      {
+        topLabel: "Field Studies, Materials & Craft Clusters",
+        topSub: "WESTERN INDIA · UNPLATED BRASS",
+        bottomLabel: "Vernacular Architecture & Slow Textiles",
+        bottomSub: "PATINA · HAND-STITCHED FORMS"
+      },
+      {
+        topLabel: "Hammering, Annealing & Surface Grain",
+        topSub: "RAW BRASS · NATURAL AGING",
+        bottomLabel: "Courtyards, Brackets & Earthen Curves",
+        bottomSub: "PROPORTION · SILHOUETTE STUDY"
+      },
+      {
+        topLabel: "Small-Batch Collectives & Cloth Pouches",
+        topSub: "ARTISAN WORKSHOPS · KEEPSAKE BOXES",
+        bottomLabel: "Everyday Ritual Over Fast Cycles",
+        bottomSub: "ARCHIVE NOTE 03"
+      }
+    ];
+
+    let studyIdx = 0;
+    let swapTimer = 0;
+    const topBlock = document.getElementById("topLabel").parentElement;
+    const bottomBlock = document.getElementById("bottomLabel").parentElement;
+    const topLabel = document.getElementById("topLabel");
+    const topSub = document.getElementById("topSub");
+    const bottomLabel = document.getElementById("bottomLabel");
+    const bottomSub = document.getElementById("bottomSub");
+
+    function cycleStudy() {
+      studyIdx = (studyIdx + 1) % studySets.length;
+      const item = studySets[studyIdx];
+
+      // quick fade-out, swap the words, fade back in
+      topBlock.classList.add("is-swapping");
+      bottomBlock.classList.add("is-swapping");
+      window.clearTimeout(swapTimer);
+      swapTimer = window.setTimeout(() => {
+        topLabel.textContent = item.topLabel;
+        topSub.textContent = item.topSub;
+        bottomLabel.textContent = item.bottomLabel;
+        bottomSub.textContent = item.bottomSub;
+        topBlock.classList.remove("is-swapping");
+        bottomBlock.classList.remove("is-swapping");
+      }, reduced ? 0 : 200);
+    }
+
+    document.getElementById("patchTopRight")?.addEventListener("click", cycleStudy);
+    document.getElementById("patchBottomLeft")?.addEventListener("click", cycleStudy);
+  </script>
+</body>
+</html>

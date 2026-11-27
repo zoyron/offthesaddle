@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Placeholder image">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0.25" y2="1"><stop offset="0" stop-color="#f1d869"/><stop offset="1" stop-color="#d6aa2a"/></linearGradient>
+<linearGradient id="br" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e08a"/><stop offset=".48" stop-color="#d6a92c"/><stop offset="1" stop-color="#8c6612"/></linearGradient>
+<linearGradient id="brh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f6e08a"/><stop offset=".55" stop-color="#d6a92c"/><stop offset="1" stop-color="#8c6612"/></linearGradient>
+<linearGradient id="brv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e08a"/><stop offset=".5" stop-color="#d6a92c"/><stop offset="1" stop-color="#8c6612"/></linearGradient>
+<linearGradient id="fab" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2a24"/><stop offset="1" stop-color="#14140f"/></linearGradient>
+<linearGradient id="fabv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2a24"/><stop offset="1" stop-color="#14140f"/></linearGradient>
+<radialGradient id="dimple" cx=".38" cy=".36" r=".72"><stop offset="0" stop-color="#f6e08a" stop-opacity=".42"/><stop offset=".6" stop-color="#d6a92c" stop-opacity=".10"/><stop offset="1" stop-color="#8c6612" stop-opacity=".42"/></radialGradient>
+<radialGradient id="sun" cx=".38" cy=".32" r=".85"><stop offset="0" stop-color="#f6e08a"/><stop offset=".55" stop-color="#d6a92c"/><stop offset="1" stop-color="#8c6612"/></radialGradient>
+<radialGradient id="vig" cx=".5" cy=".45" r=".78"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.16"/></radialGradient>
+
+<linearGradient id="lit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6a92c" stop-opacity=".55"/><stop offset="1" stop-color="#d6a92c" stop-opacity=".04"/></linearGradient>
+<filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16"/></filter>
+<filter id="softer" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="30"/></filter>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="42"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.16"/></feComponentTransfer></filter>
+</defs>
+<rect width="800" height="600" fill="url(#bg)"/><g transform="translate(400 300) rotate(0) scale(0.737)"><g filter="url(#soft)" opacity=".26" transform="translate(44 30)"><path d="M-176 -110V-170A54 54 0 0 1 -68 -170V-110L-122 80Z" fill="#5c4106"/></g><path d="M-122 -330V-218" stroke="#d6a92c" stroke-width="3.5"/><circle cx="-122" cy="-204" r="16" fill="none" stroke="url(#br)" stroke-width="7"/><path d="M-176 -110V-170A54 54 0 0 1 -68 -170V-110L-122 80ZM-152 -120V-166A30 30 0 0 1 -92 -166V-120L-122 -6.0Z" fill="url(#br)" fill-rule="evenodd"/><path d="M-176 -110V-170A54 54 0 0 1 -152 -212" fill="none" stroke="#f6e08a" stroke-width="5" stroke-linecap="round" opacity=".7"/><g filter="url(#soft)" opacity=".26" transform="translate(44 30)"><path d="M74 -38V-98A54 54 0 0 1 182 -98V-38L128 82Z" fill="#5c4106"/></g><path d="M128 -330V-146" stroke="#d6a92c" stroke-width="3.5"/><circle cx="128" cy="-132" r="16" fill="none" stroke="url(#br)" stroke-width="7"/><path d="M74 -38V-98A54 54 0 0 1 182 -98V-38L128 82ZM98 -48V-94A30 30 0 0 1 158 -94V-48L128 24.0Z" fill="url(#br)" fill-rule="evenodd"/><path d="M74 -38V-98A54 54 0 0 1 98 -140" fill="none" stroke="#f6e08a" stroke-width="5" stroke-linecap="round" opacity=".7"/></g>
+<rect width="800" height="600" fill="url(#vig)"/>
+<rect width="800" height="600" filter="url(#grain)" style="mix-blend-mode:multiply"/><g font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9" letter-spacing="1.6" fill="#1c1b17" opacity=".5"><text x="48" y="578.4">OTS — IMAGE PLACEHOLDER</text><text x="752" y="578.4" text-anchor="end">CHABUTARO · 03</text></g>
+</svg>

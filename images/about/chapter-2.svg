@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Placeholder image">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0.25" y2="1"><stop offset="0" stop-color="#2a1d15"/><stop offset="1" stop-color="#0a0807"/></linearGradient>
+<linearGradient id="br" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0d36a"/><stop offset=".48" stop-color="#c99a2b"/><stop offset="1" stop-color="#6e4d0f"/></linearGradient>
+<linearGradient id="brh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f0d36a"/><stop offset=".55" stop-color="#c99a2b"/><stop offset="1" stop-color="#6e4d0f"/></linearGradient>
+<linearGradient id="brv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0d36a"/><stop offset=".5" stop-color="#c99a2b"/><stop offset="1" stop-color="#6e4d0f"/></linearGradient>
+<linearGradient id="fab" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9663a"/><stop offset="1" stop-color="#8a3f1d"/></linearGradient>
+<linearGradient id="fabv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9663a"/><stop offset="1" stop-color="#8a3f1d"/></linearGradient>
+<radialGradient id="dimple" cx=".38" cy=".36" r=".72"><stop offset="0" stop-color="#f0d36a" stop-opacity=".42"/><stop offset=".6" stop-color="#c99a2b" stop-opacity=".10"/><stop offset="1" stop-color="#6e4d0f" stop-opacity=".42"/></radialGradient>
+<radialGradient id="sun" cx=".38" cy=".32" r=".85"><stop offset="0" stop-color="#f0d36a"/><stop offset=".55" stop-color="#c99a2b"/><stop offset="1" stop-color="#6e4d0f"/></radialGradient>
+<radialGradient id="vig" cx=".5" cy=".45" r=".78"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.3"/></radialGradient>
+<radialGradient id="glow" cx=".5" cy=".5" r=".7"><stop offset="0" stop-color="#c4682f" stop-opacity=".55"/><stop offset="1" stop-color="#c4682f" stop-opacity="0"/></radialGradient>
+<linearGradient id="lit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0d36a" stop-opacity=".62"/><stop offset="1" stop-color="#f0d36a" stop-opacity=".04"/></linearGradient>
+<filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16"/></filter>
+<filter id="softer" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="30"/></filter>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="22"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.22"/></feComponentTransfer></filter>
+</defs>
+<rect width="1600" height="900" fill="url(#bg)"/><rect width="1600" height="900" fill="url(#glow)"/><g transform="translate(380 450) rotate(0) scale(1.286)">
+<g filter="url(#soft)" opacity=".26" transform="translate(36 30)"><circle cx="0" cy="40" r="170" fill="none" stroke="#000000" stroke-width="62"/></g>
+<circle cx="0" cy="40" r="170" fill="none" stroke="url(#br)" stroke-width="62"/>
+<circle cx="0" cy="40" r="150" fill="none" stroke="#6e4d0f" stroke-width="3" opacity=".35"/>
+<path d="M-168 -30A178 178 0 0 1 -50 -128" fill="none" stroke="#f0d36a" stroke-width="9" stroke-linecap="round" opacity=".75"/>
+<circle cx="0" cy="-196" r="21" fill="none" stroke="url(#br)" stroke-width="8"/>
+<path d="M0 -300V-217" stroke="#c99a2b" stroke-width="3" opacity=".7"/>
+</g>
+<rect width="1600" height="900" fill="url(#vig)"/>
+<rect width="1600" height="900" filter="url(#grain)" style="mix-blend-mode:multiply"/>
+</svg>

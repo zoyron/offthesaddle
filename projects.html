@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects — Off The Saddle</title>
+  <meta name="description" content="Four editions of unplated brass earrings and hand-stitched packaging — Chabutaro, Jharokha, Madal and Pouches & Boxes — by Off The Saddle." />
+  <meta name="theme-color" content="#f5f4f0" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="cursor.css" />
+
+  <style>
+    :root {
+      --paper: #f5f4f0;
+      --ink: #191918;
+      --ink-soft: rgba(25, 25, 24, 0.68);
+      --rule: rgba(25, 25, 24, 0.22);
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px;
+    }
+
+    body {
+      background: var(--paper);
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body > main,
+    body > article {
+      flex: 1 0 auto;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 1px solid var(--ink);
+      outline-offset: 3px;
+    }
+
+    .project-strip:focus-within .read-more-pill {
+      background: var(--strip-ink, #191918);
+      color: var(--strip-bg, #e7c243);
+    }
+
+    /* Top Navigation Bar */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(245, 244, 240, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(25, 25, 24, 0.08);
+      padding: 14px 32px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+    }
+
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      justify-self: start;
+    }
+
+    .nav-brand img {
+      height: 26px;
+      width: auto;
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 12px;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links a {
+      color: var(--ink);
+      text-decoration: none;
+      opacity: 0.78;
+      transition: opacity 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      opacity: 1;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .nav-cta-wrap {
+      justify-self: end;
+    }
+
+    .nav-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(25, 25, 24, 0.45);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: var(--ink);
+      text-decoration: none;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-pill-btn:hover {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    /* Page Title Block */
+    .archive-head {
+      padding: 36px 32px 24px;
+      text-align: center;
+    }
+
+    .archive-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(2.6rem, 5.2vw, 4.4rem);
+      line-height: 1;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink);
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    /* Stacked Editorial Strips */
+    .strips-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-strip {
+      position: relative;
+      width: 100%;
+      background-color: var(--strip-bg, #e7c243);
+      border-bottom: 1px solid rgba(25, 25, 24, 0.14);
+      overflow: hidden;
+      opacity: 0;
+      transform: translate3d(0, 28px, 0);
+      transition: opacity 0.75s var(--ease),
+                  transform 0.85s var(--ease),
+                  background-color 0.3s ease;
+      will-change: transform, opacity;
+    }
+
+    .project-strip.is-visible {
+      opacity: 1;
+      transform: translate3d(0, var(--strip-hover-y, 0px), 0);
+    }
+
+    .project-strip.is-visible:hover {
+      --strip-hover-y: -3px;
+    }
+
+    /* once the staggered entrance has played, hover responds immediately */
+    .project-strip.is-settled {
+      transition-delay: 0ms !important;
+      transition-duration: 0.3s, 0.45s, 0.3s;
+    }
+
+    .project-strip-inner {
+      position: relative;
+      z-index: 2;
+      padding: 26px 32px 118px;
+      display: grid;
+      grid-template-columns: minmax(220px, 1.05fr) minmax(260px, 1fr) auto;
+      align-items: start;
+      gap: 28px;
+    }
+
+    .strip-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(2rem, 3.6vw, 3.25rem);
+      line-height: 1.02;
+      letter-spacing: -0.01em;
+      color: var(--strip-ink, #191918);
+      transition: transform 0.55s var(--ease);
+      will-change: transform;
+    }
+
+    .project-strip:hover .strip-title {
+      transform: translate3d(8px, 0, 0);
+    }
+
+    .strip-summary {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.1rem, 1.5vw, 1.4rem);
+      font-weight: 500;
+      line-height: 1.34;
+      max-width: 520px;
+      color: var(--strip-ink, #191918);
+      text-wrap: pretty;
+    }
+
+    .strip-summary em,
+    .detail-lead em {
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .read-more-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid currentColor;
+      background: transparent;
+      color: var(--strip-ink, #191918);
+      font-family: 'Inter', sans-serif;
+      font-size: 9.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      transition: background 0.25s ease, color 0.25s ease, transform 0.25s var(--ease);
+    }
+
+    .project-strip:hover .read-more-pill {
+      background: var(--strip-ink, #191918);
+      color: var(--strip-bg, #e7c243);
+      transform: translateY(-1px);
+    }
+
+    .strip-media-peek {
+      position: relative;
+      height: 112px;
+      margin-top: -92px;
+      width: 100%;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .strip-media-peek img,
+    .strip-texture-fallback {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform: translate3d(0, var(--peek-y, 0px), 0) scale(var(--peek-scale, 1.04));
+      transition: transform 0.16s linear;
+      will-change: transform;
+    }
+
+    .strip-texture-fallback {
+      background:
+        repeating-linear-gradient(
+          -28deg,
+          rgba(255, 255, 255, 0.14) 0px,
+          rgba(255, 255, 255, 0.14) 10px,
+          rgba(0, 0, 0, 0.08) 10px,
+          rgba(0, 0, 0, 0.08) 22px
+        );
+    }
+
+    /* Expanded Single Project View */
+    .project-detail {
+      display: none;
+      padding: 24px 32px 80px;
+      animation: detailFade 0.5s var(--ease) both;
+    }
+
+    .project-detail.is-open {
+      display: block;
+    }
+
+    @keyframes detailFade {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .back-archive-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: none;
+      border: none;
+      font-family: 'Inter', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-bottom: 28px;
+    }
+
+    .back-archive-btn:hover {
+      color: var(--ink);
+    }
+
+    .detail-meta {
+      text-align: center;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-bottom: 10px;
+    }
+
+    .detail-hero-title {
+      text-align: center;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(2.8rem, 6.2vw, 5.2rem);
+      line-height: 0.98;
+      margin-bottom: 44px;
+    }
+
+    .detail-split {
+      display: grid;
+      grid-template-columns: minmax(260px, 1fr) minmax(300px, 1.2fr);
+      gap: 44px;
+      align-items: start;
+      margin-bottom: 64px;
+    }
+
+    .detail-lead {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.35rem, 2.1vw, 1.95rem);
+      font-weight: 500;
+      line-height: 1.34;
+      color: var(--ink);
+      max-width: 500px;
+      text-wrap: pretty;
+    }
+
+    .detail-collage {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .collage-tile {
+      aspect-ratio: 4 / 3;
+      background: #e3dfd7;
+      border: 1px solid rgba(25, 25, 24, 0.12);
+      overflow: hidden;
+    }
+
+    .collage-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      opacity: 0;
+      transform: scale(1.03);
+      transition: opacity 0.6s ease, transform 0.9s var(--ease);
+    }
+
+    .collage-tile img.is-loaded {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    @media (hover: hover) {
+      .collage-tile:hover img.is-loaded {
+        transform: scale(1.035);
+      }
+    }
+
+    .detail-chapter {
+      border-top: 1px solid var(--rule);
+      padding-top: 36px;
+      margin-top: 36px;
+      max-width: 780px;
+    }
+
+    .detail-chapter-num {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      margin-bottom: 14px;
+    }
+
+    .detail-chapter p {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.15rem, 1.5vw, 1.4rem);
+      font-weight: 500;
+      line-height: 1.5;
+      color: rgba(25, 25, 24, 0.8);
+      text-wrap: pretty;
+    }
+
+    .detail-next {
+      margin-top: 56px;
+      padding-top: 28px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+    }
+
+    .detail-next button {
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      color: var(--ink);
+      text-align: left;
+      transition: transform 0.45s var(--ease);
+    }
+
+    .detail-next button:hover {
+      transform: translate3d(8px, 0, 0);
+    }
+
+    .detail-next small {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-bottom: 6px;
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 22px 32px 26px;
+      border-top: 1px solid rgba(25, 25, 24, 0.1);
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .site-footer a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .site-footer a:hover {
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .project-strip,
+      .project-strip .strip-title,
+      .collage-tile img { transition: none; }
+      .project-strip { opacity: 1; transform: none; }
+    }
+
+    @media (max-width: 860px) {
+      .project-strip-inner {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 22px 20px 104px;
+      }
+      .read-more-pill {
+        justify-self: start;
+      }
+      .detail-split {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .site-nav {
+        padding: 12px 18px;
+        grid-template-columns: auto 1fr;
+        gap: 12px;
+      }
+      .nav-brand img {
+        height: 22px;
+      }
+      .nav-links {
+        gap: 14px;
+        font-size: 11px;
+        justify-content: flex-end;
+      }
+      /* the pill duplicates the Research link; drop it where space is tight */
+      .nav-cta-wrap {
+        display: none;
+      }
+      .archive-head,
+      .project-detail {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+      .site-footer {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-nav">
+    <a href="index.html" class="nav-brand" aria-label="Off The Saddle — home">
+      <img src="logo-tight.png" alt="Off The Saddle" width="701" height="125" />
+    </a>
+
+    <nav class="nav-links" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="projects.html" class="active" aria-current="page">Projects</a>
+      <a href="research.html">Research</a>
+      <a href="about.html">About</a>
+    </nav>
+
+    <div class="nav-cta-wrap">
+      <a href="research.html" class="nav-pill-btn">FIELD NOTES</a>
+    </div>
+  </header>
+
+  <main id="archiveView">
+    <div class="archive-head">
+      <h1 class="archive-title">PROJECTS</h1>
+    </div>
+    <div class="strips-list" id="stripsList"></div>
+  </main>
+
+  <article class="project-detail" id="projectDetail" aria-live="polite">
+    <button type="button" class="back-archive-btn" id="backToProjects">← TO PROJECTS</button>
+    <div class="detail-meta" id="detailMeta"></div>
+    <h2 class="detail-hero-title" id="detailTitle"></h2>
+
+    <div class="detail-split">
+      <p class="detail-lead" id="detailLead"></p>
+      <div class="detail-collage" id="detailCollage"></div>
+    </div>
+
+    <div class="detail-chapter">
+      <h3 class="detail-chapter-num" id="chapterHeading">1. MATERIAL &amp; FORM</h3>
+      <p id="detailBody"></p>
+    </div>
+
+    <div class="detail-next">
+      <button type="button" id="nextProject"><small>Next edition</small><span id="nextTitle"></span> →</button>
+    </div>
+  </article>
+
+  <footer class="site-footer">
+    <span>© 2026 Off The Saddle</span>
+    <a href="mailto:hello@offthesaddle.in">hello@offthesaddle.in</a>
+  </footer>
+
+  <script src="cursor.js"></script>
+  <script>
+    // Swap the image paths below for real photography whenever it's ready.
+    const IMG = "images/projects/";
+
+    // Projects Data
+    const PROJECTS = [
+      {
+        id: "chabutaro-series",
+        date: "EDITION 01 · UNPLATED BRASS",
+        title: "Chabutaro",
+        summary:
+          "Minimalist pure brass earrings inspired by *tiered courtyard chabutaros*, finished by hand without plating so natural warmth and patina stay front and center.",
+        bg: "#e6c242",
+        ink: "#1c1b17",
+        stripImage: IMG + "chabutaro-strip.svg",
+        lead:
+          "Inspired by the *quiet architectural presence* of village chabutaros across Western India, each silhouette balances clean geometric lines with subtle hand-worked brass texture.",
+        body:
+          "Crafted in unplated brass so the surface responds naturally to light, air, and wear—paired with a 6x4 inch drawstring cloth pouch and a 3x3x2.3 inch keepsake box.",
+        collageColors: ["#d9b236", "#c89d28", "#e8cf68", "#b58b1f"],
+        collage: [1, 2, 3, 4].map((n) => IMG + `chabutaro-${n}.svg`)
+      },
+      {
+        id: "jharokha-series",
+        date: "EDITION 02 · ARCHITECTURAL FORM",
+        title: "Jharokha",
+        summary:
+          "Sculptural ear forms echoing *carved jharokha frames* and quiet light shifts, built for understated everyday wear rather than heavy ornamentation.",
+        bg: "#f2efe9",
+        ink: "#22211e",
+        stripImage: IMG + "jharokha-strip.svg",
+        lead:
+          "Jharokha openings frame breeze and shadow inside traditional homes. We translated that *quiet interplay of open space and warm metal* into lightweight wearable forms.",
+        body:
+          "Finished by hand with soft, unhurried edges and natural metal grain, designed to sit comfortably from daytime studio hours into evening gatherings.",
+        collageColors: ["#dcd6ca", "#cfc7b8", "#e6e1d7", "#bfb6a5"],
+        collage: [1, 2, 3, 4].map((n) => IMG + `jharokha-${n}.svg`)
+      },
+      {
+        id: "madal-series",
+        date: "EDITION 03 · RHYTHM & SILHOUETTE",
+        title: "Madal",
+        summary:
+          "Curved, resonant proportions drawn from the madal and earthen vessels, highlighting *raw unplated brass* in small, deliberate batches.",
+        bg: "#262822",
+        ink: "#f2efe9",
+        stripImage: IMG + "madal-strip.svg",
+        lead:
+          "Rooted in *tactile rhythm and curved form*, Madal explores gentle tapers and warm tonal contrast against dark, unpolished metal depths.",
+        body:
+          "Produced in small runs with close attention to weight, balance, and raw finish so every pair feels personal from the first wear.",
+        collageColors: ["#3a3d34", "#4d5145", "#2d3028", "#5e6354"],
+        collage: [1, 2, 3, 4].map((n) => IMG + `madal-${n}.svg`)
+      },
+      {
+        id: "craft-pouches",
+        date: "EDITION 04 · ARTISAN COLLECTIVES",
+        title: "Pouches & Boxes",
+        summary:
+          "Hand-stitched 6x4 inch drawstring cloth pouches and 3x3x2.3 inch keepsake boxes made with *local stitching collectives* to house every pair.",
+        bg: "#d8c4a8",
+        ink: "#1e1b17",
+        stripImage: IMG + "pouches-strip.svg",
+        lead:
+          "Every pair of earrings belongs in a *calm, protective home*—a hand-stitched cloth pouch tucked inside a compact wooden keepsake box.",
+        body:
+          "Developed alongside local workshops and stitching collectives, keeping packaging tactile, reusable, and aligned with slow craft.",
+        collageColors: ["#c7b091", "#b59b79", "#e3d3bc", "#9f8462"],
+        collage: [1, 2, 3, 4].map((n) => IMG + `pouches-${n}.svg`)
+      }
+    ];
+
+    const BASE_TITLE = "Projects — Off The Saddle";
+    const stripsList = document.getElementById("stripsList");
+    const archiveView = document.getElementById("archiveView");
+    const projectDetail = document.getElementById("projectDetail");
+    const backBtn = document.getElementById("backToProjects");
+    const nextBtn = document.getElementById("nextProject");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    let archiveScroll = 0;
+    let openIndex = -1;
+
+    function esc(s) {
+      return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    }
+
+    // *phrase* in the copy below becomes italic
+    function rich(s) {
+      return esc(s).replace(/\*([^*]+)\*/g, "<em>$1</em>");
+    }
+
+    function renderStrips() {
+      if (!stripsList) return;
+      stripsList.innerHTML = "";
+
+      PROJECTS.forEach((proj, idx) => {
+        const section = document.createElement("section");
+        section.className = "project-strip";
+        section.style.setProperty("--strip-bg", proj.bg);
+        section.style.setProperty("--strip-ink", proj.ink);
+
+        const mediaContent = proj.stripImage
+          ? `<img src="${esc(proj.stripImage)}" alt="" decoding="async" />`
+          : `<div class="strip-texture-fallback"></div>`;
+
+        section.innerHTML = `
+          <div class="project-strip-inner">
+            <h2 class="strip-title">${esc(proj.title)}</h2>
+            <p class="strip-summary">${rich(proj.summary)}</p>
+            <button type="button" class="read-more-pill" data-index="${idx}" aria-label="Read more about ${esc(proj.title)}">READ MORE</button>
+          </div>
+          <div class="strip-media-peek">${mediaContent}</div>
+        `;
+
+        section.addEventListener("click", () => go(proj.id));
+        stripsList.appendChild(section);
+      });
+    }
+
+    // --- Routing: #project-id opens a detail view; no hash shows the archive ---
+    function indexFromHash() {
+      const id = decodeURIComponent(location.hash.slice(1));
+      return PROJECTS.findIndex((p) => p.id === id);
+    }
+
+    function go(id) {
+      if (id) {
+        if (openIndex < 0) archiveScroll = window.scrollY;
+        location.hash = id;                       // fires hashchange → route()
+      } else {
+        location.hash = "";
+        try { history.replaceState(null, "", location.pathname + location.search); } catch (_) {}
+        route();
+      }
+    }
+
+    function route() {
+      const idx = indexFromHash();
+      if (idx < 0) showArchive(); else showProject(idx);
+    }
+
+    function showProject(idx) {
+      const proj = PROJECTS[idx];
+      if (!proj || !archiveView || !projectDetail) return;
+      openIndex = idx;
+
+      document.getElementById("detailMeta").textContent = proj.date;
+      document.getElementById("detailTitle").textContent = proj.title;
+      document.getElementById("detailLead").innerHTML = rich(proj.lead);
+      document.getElementById("detailBody").textContent = proj.body;
+      document.title = `${proj.title} — Off The Saddle`;
+
+      const collage = document.getElementById("detailCollage");
+      if (collage) {
+        collage.innerHTML = proj.collageColors
+          .map((color, i) => {
+            const src = proj.collage && proj.collage[i];
+            return `<div class="collage-tile" style="background:${color};">${
+              src ? `<img src="${esc(src)}" alt="" loading="lazy" decoding="async" />` : ""
+            }</div>`;
+          })
+          .join("");
+        collage.querySelectorAll("img").forEach((img) => {
+          if (img.complete) img.classList.add("is-loaded");
+          else img.addEventListener("load", () => img.classList.add("is-loaded"), { once: true });
+        });
+      }
+
+      const next = PROJECTS[(idx + 1) % PROJECTS.length];
+      document.getElementById("nextTitle").textContent = next.title;
+      nextBtn.dataset.id = next.id;
+
+      archiveView.style.display = "none";
+      projectDetail.classList.remove("is-open");
+      void projectDetail.offsetWidth;            // restart the fade-in
+      projectDetail.classList.add("is-open");
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+
+    function showArchive() {
+      if (!archiveView || !projectDetail) return;
+      const wasOpen = openIndex >= 0;
+      openIndex = -1;
+      document.title = BASE_TITLE;
+      projectDetail.classList.remove("is-open");
+      archiveView.style.display = "block";
+      if (wasOpen) {
+        window.scrollTo({ top: archiveScroll, behavior: "auto" });
+        updateStripScrollMovement();
+      }
+    }
+
+    backBtn?.addEventListener("click", () => go(null));
+    nextBtn?.addEventListener("click", () => go(nextBtn.dataset.id));
+    window.addEventListener("hashchange", route);
+
+    // --- Motion ---
+    let stripEls = [];
+    let scrollQueued = false;
+
+    function updateStripScrollMovement() {
+      scrollQueued = false;
+      if (archiveView && archiveView.style.display === "none") return;
+      const vh = window.innerHeight || 1;
+
+      stripEls.forEach((strip) => {
+        const rect = strip.getBoundingClientRect();
+        if (rect.bottom < -40 || rect.top > vh + 40) return;     // off-screen: skip
+        const mediaTarget = strip.querySelector(".strip-media-peek img, .strip-texture-fallback");
+        if (!mediaTarget) return;
+
+        const progress = Math.min(Math.max((vh - rect.top) / (vh + rect.height), 0), 1);
+        const driftY = (progress - 0.5) * -22;
+        const zoom = 1.03 + progress * 0.05;
+
+        mediaTarget.style.setProperty("--peek-y", `${driftY.toFixed(1)}px`);
+        mediaTarget.style.setProperty("--peek-scale", zoom.toFixed(3));
+      });
+    }
+
+    function queueStripUpdate() {
+      if (scrollQueued) return;
+      scrollQueued = true;
+      requestAnimationFrame(updateStripScrollMovement);
+    }
+
+    function initProjectsMotion() {
+      stripEls = Array.from(document.querySelectorAll(".project-strip"));
+
+      function reveal(el, i) {
+        el.classList.add("is-visible");
+        // After the staggered entrance has played, drop the delay so hover is instant.
+        window.setTimeout(() => {
+          el.style.transitionDelay = "";
+          el.classList.add("is-settled");
+        }, 900 + Math.min(i * 70, 280));
+      }
+
+      const stripObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            stripObserver.unobserve(entry.target);
+            reveal(entry.target, stripEls.indexOf(entry.target));
+          });
+        },
+        { threshold: 0.12, rootMargin: "0px 0px -20px 0px" }
+      );
+
+      stripEls.forEach((el, i) => {
+        el.style.transitionDelay = `${Math.min(i * 70, 280)}ms`;
+        stripObserver.observe(el);
+      });
+
+      window.addEventListener("scroll", queueStripUpdate, { passive: true });
+      window.addEventListener("resize", queueStripUpdate, { passive: true });
+      updateStripScrollMovement();
+    }
+
+    renderStrips();
+    initProjectsMotion();
+    route();
+  </script>
+</body>
+</html>

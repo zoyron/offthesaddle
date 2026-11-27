@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — Off The Saddle</title>
+  <meta name="description" content="Off The Saddle is an independent craft-led studio exploring slow materials, village metalworking and tactile everyday objects inspired by Western India." />
+  <meta name="theme-color" content="#050505" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="cursor.css" />
+
+  <style>
+    /* Tactile Paper Quadrant Extension */
+.pillars-extension {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  padding: 96px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #252724;
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background:
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.25) 0%,
+      rgba(0, 0, 0, 0.015) 31.8%,
+      rgba(0, 0, 0, 0.045) 32.3%,
+      rgba(255, 255, 255, 0.45) 32.7%,
+      rgba(0, 0, 0, 0.01) 65%,
+      rgba(0, 0, 0, 0.025) 100%
+    ),
+    radial-gradient(circle at 50% 45%, #f7f6f3 0%, #eae8e2 100%);
+}
+
+.pillars-extension::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.28;
+  background-image: radial-gradient(rgba(37, 39, 36, 0.14) 0.5px, transparent 0.5px);
+  background-size: 4px 4px;
+}
+
+.pillars-grid {
+  position: relative;
+  z-index: 2;
+  width: min(1160px, 100%);
+  min-height: 540px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+}
+
+.pillar-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 44px 36px;
+}
+
+.pillar-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(1.85rem, 3vw, 2.75rem);
+  line-height: 1.05;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+  color: #272925;
+  margin-bottom: 16px;
+  text-wrap: balance;
+}
+
+.pillar-desc {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.02rem, 1.35vw, 1.28rem);
+  font-weight: 500;
+  line-height: 1.42;
+  color: #484a44;
+  max-width: 330px;
+  text-wrap: pretty;
+}
+
+/* Crosshair Hairline Rules With 4-Point Star Tips */
+.cross-line-v,
+.cross-line-h {
+  position: absolute;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.cross-line-v {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    to bottom,
+    #353732 0%,
+    #353732 calc(50% - 58px),
+    transparent calc(50% - 58px),
+    transparent calc(50% + 58px),
+    #353732 calc(50% + 58px),
+    #353732 100%
+  );
+}
+
+.cross-line-h {
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  transform: translateY(-50%);
+  background: linear-gradient(
+    to right,
+    #353732 0%,
+    #353732 calc(50% - 58px),
+    transparent calc(50% - 58px),
+    transparent calc(50% + 58px),
+    #353732 calc(50% + 58px),
+    #353732 100%
+  );
+}
+
+.star-tip {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  fill: #272925;
+}
+
+.star-top { top: -6px; left: 50%; transform: translateX(-50%); }
+.star-bottom { bottom: -6px; left: 50%; transform: translateX(-50%); }
+.star-left { left: -6px; top: 50%; transform: translateY(-50%); }
+.star-right { right: -6px; top: 50%; transform: translateY(-50%); }
+
+/* Center Circular Embroidered Crest Patch */
+.center-crest-patch {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 4;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: #ebe4d3;
+  border: 2px solid #2b2d27;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.14), inset 0 0 0 3px #d7ceba;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.center-crest-patch:hover {
+  transform: translate(-50%, -50%) scale(1.06);
+}
+
+.center-crest-patch svg {
+  width: 78px;
+  height: 78px;
+}
+
+@media (max-width: 768px) {
+  .pillars-extension {
+    padding: 72px 20px;
+  }
+  .pillars-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    min-height: auto;
+    gap: 8px;
+  }
+  .cross-line-v,
+  .cross-line-h {
+    display: none;
+  }
+  .center-crest-patch {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    margin: 20px auto;
+  }
+  .center-crest-patch:hover {
+    transform: scale(1.06);
+  }
+  .pillar-cell {
+    padding: 28px 16px;
+    border-bottom: 1px solid rgba(37, 39, 36, 0.14);
+  }
+}
+    :root {
+      --bg: #050505;
+      --ink: rgba(255, 255, 255, 0.92);
+      --ink-soft: rgba(255, 255, 255, 0.62);
+      --glass-bg: rgba(255, 255, 255, 0.08);
+      --glass-border: rgba(255, 255, 255, 0.24);
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 1px solid var(--ink);
+      outline-offset: 4px;
+    }
+
+    /* Top HUD: Brand Logo + Center Frosted Glass Pill */
+    .top-hud {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: 22px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 100;
+      pointer-events: none;
+    }
+
+    .brand-link {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .brand-link img {
+      height: 28px;
+      width: auto;
+      display: block;
+    }
+
+    .glass-pill {
+      pointer-events: auto;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(440px, 64vw);
+      height: 44px;
+      padding: 0 20px;
+      border-radius: 8px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      transition: background 0.35s ease, border-color 0.35s ease;
+      backdrop-filter: blur(20px) saturate(135%);
+      -webkit-backdrop-filter: blur(20px) saturate(135%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    /* over the light "pillars" paper the white-on-white glass disappears, so it turns charcoal there */
+    .glass-pill.on-light {
+      background: rgba(24, 22, 20, 0.66);
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .pill-mark svg {
+      width: 24px;
+      height: 14px;
+      stroke: rgba(255, 255, 255, 0.9);
+      fill: none;
+      stroke-width: 1.2;
+      display: block;
+    }
+
+    .pill-label {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .pill-menu {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 8px 4px;
+    }
+
+    .pill-menu span {
+      width: 15px;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.88);
+      display: block;
+      transition: transform 0.4s var(--ease);
+    }
+
+    .pill-menu[aria-expanded="true"] span:nth-child(1) { transform: translateY(2.5px) rotate(45deg); }
+    .pill-menu[aria-expanded="true"] span:nth-child(2) { transform: translateY(-2.5px) rotate(-45deg); }
+
+    /* Navigation Drawer */
+    .drawer {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 5, 5, 0.96);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      z-index: 95;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.4s ease, visibility 0s linear 0.4s;
+    }
+
+    .drawer.open {
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.4s ease, visibility 0s;
+    }
+
+    .drawer a {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2rem, 5vw, 3.6rem);
+      color: var(--ink-soft);
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      opacity: 0;
+      transform: translate3d(0, 14px, 0);
+      transition: opacity 0.5s ease, transform 0.6s var(--ease), color 0.2s ease;
+    }
+
+    .drawer.open a {
+      opacity: 1;
+      transform: none;
+      transition-delay: calc(var(--i, 0) * 55ms + 80ms), calc(var(--i, 0) * 55ms + 80ms), 0s;
+    }
+
+    .drawer a:hover,
+    .drawer a[aria-current="page"] {
+      color: var(--ink);
+    }
+
+    .drawer a[aria-current="page"] {
+      text-decoration: underline;
+      text-underline-offset: 8px;
+      text-decoration-thickness: 1px;
+    }
+
+    /* 1. Opening Hero ("ABOUT US" + Centered Display Question + SCROLL / Email) */
+    .about-hero {
+      position: relative;
+      height: 100vh;
+      min-height: 580px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 80px 32px 24px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 52%, rgba(92, 42, 24, 0.35), rgba(5, 5, 5, 0.92) 72%),
+        #050505;
+    }
+
+    .hero-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 78% 50%;   /* keeps the arch in frame on narrow screens */
+      opacity: 0.45;
+      z-index: 0;
+    }
+
+    .hero-kicker {
+      position: relative;
+      z-index: 2;
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-bottom: 12px;
+    }
+
+    .hero-display {
+      position: relative;
+      z-index: 2;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(3rem, 8.8vw, 7.6rem);
+      line-height: 0.96;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.94);
+      max-width: 980px;
+    }
+
+    .hero-bottom {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 20px;
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 3;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--ink-soft);
+    }
+
+    .hero-bottom span:nth-child(1) {
+      width: 60px;
+      visibility: hidden;
+    }
+
+    .hero-bottom a {
+      color: var(--ink-soft);
+      text-decoration: none;
+    }
+
+    /* 2. Multi-Chapter Macro Story (Alternating Left/Right Copy + Counter) */
+    .story-chapters {
+      position: relative;
+    }
+
+    .chapter-band {
+      position: relative;
+      min-height: 92vh;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      padding: 90px 32px;
+      overflow: hidden;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      background:
+        radial-gradient(circle at 68% 45%, rgba(152, 74, 42, 0.34), rgba(5, 5, 5, 0.94) 72%),
+        #060606;
+    }
+
+    .chapter-bg {
+      position: absolute;
+      left: 0;
+      top: -8%;
+      width: 100%;
+      height: 116%;
+      object-fit: cover;
+      opacity: 0.65;
+      z-index: 0;
+      transform: translate3d(0, var(--py, 0px), 0);
+      will-change: transform;
+    }
+
+    /* keep each backdrop's subject on the side opposite the copy, even when cropped on phones */
+    .chapter-band .chapter-bg { object-position: 80% 50%; }
+    .chapter-band.align-right .chapter-bg { object-position: 20% 50%; }
+
+    .chapter-band::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(5, 5, 5, 0.78) 0%,
+        rgba(5, 5, 5, 0.35) 50%,
+        rgba(5, 5, 5, 0.78) 100%
+      );
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .chapter-inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      display: flex;
+      justify-content: flex-start;
+    }
+
+    .chapter-band.align-right .chapter-inner {
+      justify-content: flex-end;
+    }
+
+    .chapter-box {
+      max-width: min(500px, 100%);
+    }
+
+    /* short hairline above each passage */
+    .chapter-box::before {
+      content: "";
+      display: block;
+      width: 36px;
+      height: 1px;
+      margin-bottom: 26px;
+      background: rgba(236, 217, 164, 0.55);
+    }
+
+    .chapter-box p {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.4rem, 2vw, 2rem);
+      line-height: 1.38;
+      letter-spacing: 0.004em;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.92);
+      text-wrap: pretty;
+      text-shadow: 0 1px 18px rgba(0, 0, 0, 0.45);
+      font-feature-settings: "kern", "liga", "onum";
+    }
+
+    .chapter-box p em,
+    .profile-bio em {
+      font-style: italic;
+      font-weight: 400;
+      color: #ecd9a4;
+      white-space: nowrap;
+    }
+
+    .nb { white-space: nowrap; }
+
+    .chapter-index {
+      position: absolute;
+      left: 32px;
+      bottom: 20px;
+      z-index: 3;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--ink-soft);
+    }
+
+    .chapter-peek-tag {
+      position: absolute;
+      right: 32px;
+      bottom: 20px;
+      z-index: 3;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.78);
+      text-decoration: none;
+    }
+
+    /* 3. Profile Section (Top-Right PROFILE + Centered Portrait + Right Bio) */
+    .profile-band {
+      position: relative;
+      min-height: 100vh;
+      width: 100%;
+      padding: 96px 32px 64px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: #050505;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .profile-heading {
+      position: absolute;
+      top: 84px;
+      right: 32px;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 36px;
+      width: 100%;
+    }
+
+    .profile-photo-frame {
+      grid-column: 2;
+      width: min(340px, 78vw);
+      aspect-ratio: 3 / 4;
+      background: #141414;
+      overflow: hidden;
+    }
+
+    .profile-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .profile-bio {
+      grid-column: 3;
+      max-width: 380px;
+      justify-self: end;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.25rem, 1.7vw, 1.6rem);
+      line-height: 1.4;
+      color: rgba(255, 255, 255, 0.9);
+      font-weight: 500;
+      text-wrap: pretty;
+    }
+
+    /* Gentle reveal — only when JS is running, so content is never hidden without it */
+    .js .reveal {
+      opacity: 0;
+      transform: translate3d(0, 18px, 0);
+      transition: opacity 0.9s ease var(--d, 0ms), transform 1.1s var(--ease) var(--d, 0ms);
+    }
+
+    .js .reveal.is-in {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: #050505;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 22px 32px 26px;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .site-footer a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .site-footer a:hover {
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .js .reveal { opacity: 1; transform: none; transition: none; }
+      .chapter-bg { transform: none; }
+    }
+
+    @media (max-width: 900px) {
+      .profile-grid {
+        grid-template-columns: 1fr;
+        justify-items: center;
+      }
+      .profile-photo-frame,
+      .profile-bio {
+        grid-column: 1;
+        justify-self: center;
+        max-width: 360px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .top-hud {
+        padding: 18px 20px;
+      }
+      /* pill moves to the right so it never sits on top of the logo */
+      .glass-pill {
+        left: auto;
+        right: 20px;
+        transform: none;
+        width: min(168px, 44vw);
+        height: 40px;
+        padding: 0 10px;
+      }
+      .chapter-band {
+        padding: 80px 20px 96px;
+      }
+      .chapter-box p {
+        font-size: clamp(1.3rem, 5.6vw, 1.6rem);
+      }
+      .chapter-index {
+        left: 20px;
+      }
+      .chapter-peek-tag {
+        right: 20px;
+      }
+      .brand-link img {
+        height: 18px;
+      }
+      .site-footer {
+        padding: 18px 20px 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top HUD -->
+  <header class="top-hud">
+    <a href="index.html" class="brand-link" aria-label="Off The Saddle — home">
+      <img src="logo-tight.png" alt="Off The Saddle" width="701" height="125" />
+    </a>
+
+    <div class="glass-pill">
+      <span class="pill-mark" aria-hidden="true">
+        <svg viewBox="0 0 36 18">
+          <path d="M2 9 C10 2, 26 2, 34 9 C26 16, 10 16, 2 9 Z" />
+          <path d="M9 9 C14 5, 22 5, 27 9" />
+        </svg>
+      </span>
+      <span class="pill-label">ABOUT</span>
+      <button class="pill-menu" id="pillMenu" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="drawer">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="drawer" id="drawer" aria-label="Main">
+    <a href="index.html" style="--i:0">Home</a>
+    <a href="projects.html" style="--i:1">Projects</a>
+    <a href="research.html" style="--i:2">Research</a>
+    <a href="about.html" style="--i:3" aria-current="page">About</a>
+    <a href="#profile" style="--i:4">Profile</a>
+  </nav>
+
+  <!-- 1. Opening Hero Section -->
+  <section class="about-hero">
+    <!-- Placeholder hero image — swap for real photography -->
+    <img class="hero-bg-img" src="images/about/hero.svg" alt="" decoding="async" fetchpriority="high" />
+    <p class="hero-kicker">ABOUT US</p>
+    <h1 class="hero-display">CRAFTED<br />SLOWLY?</h1>
+
+    <div class="hero-bottom">
+      <span></span>
+      <a href="#story">SCROLL</a>
+      <a href="mailto:hello@offthesaddle.in">Email</a>
+    </div>
+  </section>
+
+  <!-- 2. Scroll Chapters (Macro Imagery + Left/Right Copy + Counter) -->
+  <main class="story-chapters" id="story">
+    <section class="chapter-band">
+      <img class="chapter-bg" src="images/about/chapter-1.svg" alt="" loading="lazy" decoding="async" />
+      <div class="chapter-inner">
+        <div class="chapter-box reveal">
+          <p>
+            To create pieces you want to return to <em>again and again</em>. Rooted in village craft clusters across Western India, every form carries the quiet warmth of <span class="nb">hand-finished</span> raw brass and natural textures shaped by human rhythm.
+          </p>
+        </div>
+      </div>
+      <span class="chapter-index">1/5</span>
+    </section>
+
+    <section class="chapter-band align-right">
+      <img class="chapter-bg" src="images/about/chapter-2.svg" alt="" loading="lazy" decoding="async" />
+      <div class="chapter-inner">
+        <div class="chapter-box reveal">
+          <p>
+            <em>Pure, unplated brass</em> changes organically with air, touch, and time rather than hiding behind synthetic coatings. Subtle hammer marks and natural grain keep each piece alive as a personal object.
+          </p>
+        </div>
+      </div>
+      <span class="chapter-index">2/5</span>
+      <a href="index.html" class="chapter-peek-tag">VARIETY</a>
+    </section>
+
+    <section class="chapter-band">
+      <img class="chapter-bg" src="images/about/chapter-3.svg" alt="" loading="lazy" decoding="async" />
+      <div class="chapter-inner">
+        <div class="chapter-box reveal">
+          <p>
+            Every silhouette draws from <em>vernacular architecture</em>—courtyards, carved thresholds, and earthen vessels reimagined into calm, sculptural forms meant to sit effortlessly against skin or space.
+          </p>
+        </div>
+      </div>
+      <span class="chapter-index">3/5</span>
+    </section>
+
+    <section class="chapter-band align-right">
+      <img class="chapter-bg" src="images/about/chapter-4.svg" alt="" loading="lazy" decoding="async" />
+      <div class="chapter-inner">
+        <div class="chapter-box reveal">
+          <p>
+            Produced in <em>small, thoughtful batches</em> alongside local artisans and stitching collectives, honoring patient craftsmanship over mass speed.
+          </p>
+        </div>
+      </div>
+      <span class="chapter-index">4/5</span>
+    </section>
+
+    <section class="chapter-band">
+      <img class="chapter-bg" src="images/about/chapter-5.svg" alt="" loading="lazy" decoding="async" />
+      <div class="chapter-inner">
+        <div class="chapter-box reveal">
+          <p>
+            Delivered in <em>hand-stitched cloth pouches</em> and wooden keepsake boxes so every piece travels safely and stays part of a slow, lasting ritual.
+          </p>
+        </div>
+      </div>
+      <span class="chapter-index">5/5</span>
+      <a href="#profile" class="chapter-peek-tag">PROFILE</a>
+    </section>
+    <section class="pillars-extension" id="pillarsSection" aria-label="Studio Pillars">
+  <div class="pillars-grid">
+    <!-- Top Left -->
+    <div class="pillar-cell reveal">
+      <h2 class="pillar-title">UNHURRIED CRAFT</h2>
+      <p class="pillar-desc">
+        Small-batch handwork shaped by human rhythm. Every silhouette is formed patiently alongside village artisans across Western India.
+      </p>
+    </div>
+
+    <!-- Top Right -->
+    <div class="pillar-cell reveal">
+      <h2 class="pillar-title">HAND-FINISHED</h2>
+      <p class="pillar-desc">
+        Subtle hammer marks, raw matte grain, and balanced proportions refined into wearable everyday forms.
+      </p>
+    </div>
+
+    <!-- Bottom Left -->
+    <div class="pillar-cell reveal">
+      <h2 class="pillar-title">PURE BRASS</h2>
+      <p class="pillar-desc">
+        Unplated solid brass that breathes, deepens in patina, and records real wear instead of hiding behind synthetic coatings.
+      </p>
+    </div>
+
+    <!-- Bottom Right -->
+    <div class="pillar-cell reveal">
+      <h2 class="pillar-title">ROOTED IN PLACE</h2>
+      <p class="pillar-desc">
+        Architectural silhouettes and hand-stitched cloth pouches inspired by vernacular courtyards and regional craft clusters.
+      </p>
+    </div>
+
+    <!-- Hairline Crosshair Rules + Diamond Star Tips -->
+    <div class="cross-line-v" aria-hidden="true">
+      <svg class="star-tip star-top" viewBox="0 0 16 16"><path d="M8 0 L10.2 5.8 L16 8 L10.2 10.2 L8 16 L5.8 10.2 L0 8 L5.8 5.8 Z"/></svg>
+      <svg class="star-tip star-bottom" viewBox="0 0 16 16"><path d="M8 0 L10.2 5.8 L16 8 L10.2 10.2 L8 16 L5.8 10.2 L0 8 L5.8 5.8 Z"/></svg>
+    </div>
+
+    <div class="cross-line-h" aria-hidden="true">
+      <svg class="star-tip star-left" viewBox="0 0 16 16"><path d="M8 0 L10.2 5.8 L16 8 L10.2 10.2 L8 16 L5.8 10.2 L0 8 L5.8 5.8 Z"/></svg>
+      <svg class="star-tip star-right" viewBox="0 0 16 16"><path d="M8 0 L10.2 5.8 L16 8 L10.2 10.2 L8 16 L5.8 10.2 L0 8 L5.8 5.8 Z"/></svg>
+    </div>
+
+    <!-- Center Embroidered Monogram Crest (Swap SVG for <img src="crest.png" alt="" /> if preferred) -->
+    <div class="center-crest-patch" aria-hidden="true">
+      <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="50" r="44" fill="#1e2229" stroke="#d8cfb8" stroke-width="2" stroke-dasharray="3 2"/>
+        <circle cx="50" cy="50" r="39" stroke="#efe9da" stroke-width="1.5"/>
+        <!-- Interlocking OTS Monogram -->
+        <circle cx="42" cy="48" r="14" stroke="#efe9da" stroke-width="4.2"/>
+        <path d="M50 28 V72" stroke="#efe9da" stroke-width="4.2" stroke-linecap="round"/>
+        <path d="M39 28 H61" stroke="#efe9da" stroke-width="4.2" stroke-linecap="round"/>
+        <path d="M68 38 C60 35, 54 41, 61 48 C68 54, 62 63, 53 60" stroke="#efe9da" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+</section>
+  </main>
+
+  <!-- 3. Profile Section -->
+  <section class="profile-band" id="profile">
+    <span class="profile-heading">PROFILE</span>
+    <div class="profile-grid">
+      <div class="profile-photo-frame reveal">
+        <img src="images/about/profile.svg" alt="Off The Saddle studio — placeholder portrait" loading="lazy" decoding="async" />
+      </div>
+      <p class="profile-bio reveal" style="--d:150ms">
+        Off The Saddle is an <em>independent craft-led studio</em> exploring slow materials, village metalworking, and tactile everyday objects inspired by Western India and travel.
+      </p>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <span>© 2026 Off The Saddle</span>
+    <a href="mailto:hello@offthesaddle.in">hello@offthesaddle.in</a>
+  </footer>
+
+  <script src="cursor.js"></script>
+  <script>
+    // Menu drawer ---------------------------------------------------------
+    const pillMenu = document.getElementById("pillMenu");
+    const drawer = document.getElementById("drawer");
+
+    function setDrawer(open) {
+      drawer.classList.toggle("open", open);
+      pillMenu.setAttribute("aria-expanded", String(open));
+      document.body.style.overflow = open ? "hidden" : "";
+    }
+
+    pillMenu?.addEventListener("click", () => setDrawer(!drawer.classList.contains("open")));
+    drawer?.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setDrawer(false)));
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && drawer.classList.contains("open")) {
+        setDrawer(false);
+        pillMenu.focus();
+      }
+    });
+
+    // Nav pill: charcoal while it floats over the light pillars section -------------
+    const pillarsEl = document.getElementById("pillarsSection");
+    const pill = document.querySelector(".glass-pill");
+    let pillQueued = false;
+    function checkPill() {
+      pillQueued = false;
+      const r = pillarsEl.getBoundingClientRect();
+      const probe = pill.getBoundingClientRect().top + pill.offsetHeight / 2;
+      pill.classList.toggle("on-light", r.top <= probe && r.bottom >= probe);
+    }
+    if (pillarsEl && pill) {
+      const q = () => { if (!pillQueued) { pillQueued = true; requestAnimationFrame(checkPill); } };
+      window.addEventListener("scroll", q, { passive: true });
+      window.addEventListener("resize", q, { passive: true });
+      checkPill();
+    }
+
+    // Scroll reveal ------------------------------------------------------
+    const reveals = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-in");
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.18 });
+      reveals.forEach((el, i) => {
+        // pillar cells stagger a little as a group
+        if (el.classList.contains("pillar-cell")) el.style.setProperty("--d", `${(i % 4) * 90}ms`);
+        io.observe(el);
+      });
+    } else {
+      reveals.forEach((el) => el.classList.add("is-in"));
+    }
+
+    // Gentle chapter-backdrop drift (≈ ±5% of the frame) -----------------------
+    const bgs = Array.from(document.querySelectorAll(".chapter-bg"));
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let queued = false;
+
+    function drift() {
+      queued = false;
+      const vh = window.innerHeight || 1;
+      bgs.forEach((img) => {
+        const r = img.parentElement.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh) return;
+        const progress = (vh - r.top) / (vh + r.height);          // 0 → 1 as the band crosses the screen
+        img.style.setProperty("--py", `${((progress - 0.5) * -0.1 * r.height).toFixed(1)}px`);
+      });
+    }
+
+    if (!calm && bgs.length) {
+      const queue = () => { if (!queued) { queued = true; requestAnimationFrame(drift); } };
+      window.addEventListener("scroll", queue, { passive: true });
+      window.addEventListener("resize", queue, { passive: true });
+      drift();
+    }
+  </script>
+</body>
+</html>

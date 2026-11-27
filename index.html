@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Off The Saddle — Slow-crafted brass</title>
+  <meta name="description" content="Off The Saddle is an independent craft-led studio making unplated brass earrings in small batches with village artisans across Western India." />
+  <meta name="theme-color" content="#080808" />
+  <meta property="og:title" content="Off The Saddle" />
+  <meta property="og:description" content="Unplated brass earrings, hand-finished in small batches across Western India." />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="stylesheet" href="cursor.css" />
+
+  <style>
+    :root {
+      --bg: #080808;
+      --fg: #efefef;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --tile-w: clamp(220px, 20.2vw, 360px);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 1px solid var(--fg);
+      outline-offset: 4px;
+    }
+
+    /* Top HUD */
+    .hud-top {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 26px 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      pointer-events: auto;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .brand img {
+      height: 34px;
+      width: auto;
+      display: block;
+    }
+
+    .counter {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      opacity: 0.8;
+      font-variant-numeric: tabular-nums;
+      padding-top: 2px;
+    }
+
+    .nav-right {
+      display: flex;
+      gap: 48px;
+      pointer-events: auto;
+    }
+
+    .lang-pill {
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      height: fit-content;
+    }
+
+    .menu {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+    }
+
+    .menu a {
+      color: var(--fg);
+      text-decoration: none;
+      opacity: 0.62;
+      transition: opacity 0.25s ease;
+    }
+
+    .menu a:hover,
+    .menu a.active {
+      opacity: 1;
+    }
+
+    .menu a.active {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Diagonal Stage */
+    .stage {
+      position: fixed;
+      inset: 0;
+      cursor: grab;
+      touch-action: none;
+      outline: none;
+    }
+
+    .stage:active {
+      cursor: grabbing;
+    }
+
+    .stage:focus-visible {
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28);
+    }
+
+    .tile {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: var(--tile-w);
+      aspect-ratio: 290 / 410;
+      background: #1a1a1a;
+      border: 2px solid #000000;
+      overflow: hidden;
+      will-change: transform;
+      opacity: 0;
+      transition: opacity 0.9s ease var(--delay, 0ms);
+    }
+
+    .stage.is-ready .tile {
+      opacity: 1;
+    }
+
+    .tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.5s ease, transform 0.65s var(--ease);
+    }
+
+    .tile img.is-loaded {
+      opacity: 1;
+    }
+
+    @media (hover: hover) {
+      .tile:hover img {
+        transform: scale(1.04);
+      }
+    }
+
+    /* Bottom HUD */
+    .hud-bottom {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      padding: 24px 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .minimap {
+      position: relative;
+      display: flex;
+      gap: 6px;
+      padding: 6px;
+      pointer-events: auto;
+    }
+
+    .mini-box {
+      position: relative;
+      width: 7px;
+      height: 12px;
+      padding: 0;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      transform: rotate(14.5deg);
+      cursor: pointer;
+      transition: border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    /* generous invisible hit area around each 7×12 box */
+    .mini-box::after {
+      content: "";
+      position: absolute;
+      inset: -8px -4px;
+    }
+
+    .mini-box.in-view {
+      border-color: rgba(255, 255, 255, 0.6);
+    }
+
+    .mini-box.is-active {
+      border-color: rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.95);
+    }
+
+    .drag-label {
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      opacity: 0.7;
+    }
+
+    @media (max-width: 768px) {
+      .hud-top { padding: 20px; }
+      .hud-bottom { padding: 20px; }
+      .brand img { height: 26px; }
+      .nav-right { gap: 18px; }
+      .counter { position: absolute; left: 50%; top: 22px; transform: translateX(-50%); }
+    }
+
+    @media (max-width: 420px) {
+      .brand img { height: 22px; }
+      .lang-pill { display: none; }
+      .counter { left: 20px; top: 56px; transform: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .tile, .tile img { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <header class="hud-top">
+    <a href="index.html" class="brand" aria-label="Off The Saddle — home">
+      <img src="logo-tight.png" alt="Off The Saddle" width="701" height="125" />
+    </a>
+    <div class="counter" id="counter" aria-hidden="true">(00)</div>
+    <div class="nav-right">
+      <div class="lang-pill" aria-hidden="true">EN</div>
+      <nav class="menu" aria-label="Main">
+        <a href="index.html" class="active" aria-current="page">HOME</a>
+        <a href="projects.html">PROJECTS</a>
+        <a href="research.html">RESEARCH</a>
+        <a href="about.html">ABOUT</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Moving Tiles Stage -->
+  <main class="stage" id="stage" tabindex="0" role="region" aria-label="Gallery — drag, scroll or use the arrow keys"></main>
+
+  <!-- Bottom Bar -->
+  <div class="hud-bottom">
+    <div class="minimap" id="minimap" role="group" aria-label="Jump to image"></div>
+    <div class="drag-label">(DRAG)</div>
+  </div>
+
+  <script src="cursor.js"></script>
+  <script>
+    // Swap any of these for real photography — same filenames or new ones.
+    const TILES = Array.from({ length: 14 }, (_, i) =>
+      `images/tiles/tile-${String(i + 1).padStart(2, "0")}.svg`
+    );
+
+    const stage = document.getElementById("stage");
+    const minimap = document.getElementById("minimap");
+    const counter = document.getElementById("counter");
+
+    const ANGLE = 14.5;
+    const RAD = (ANGLE * Math.PI) / 180;
+    const COS = Math.cos(RAD);
+    const SIN = Math.sin(RAD);
+    const GAP_RATIO = 335 / 290;   // spacing ÷ tile width (the original proportions)
+
+    const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const AUTO_SPEED = REDUCED ? 0 : 0.45;  // px per 60fps-frame
+    const SMOOTHING = 0.045;                // fraction of the gap closed per 60fps-frame
+    const DRAG_GAIN = 2.5;
+    const WHEEL_GAIN = 2.0;
+    const FLING_MS = 60;
+
+    let spacing = 335;
+    let total = spacing * TILES.length;
+
+    let current = 0;
+    let target = 0;
+    let isDragging = false;
+    let lastX = 0;
+    let lastY = 0;
+    let lastT = 0;
+    let velocity = 0;               // px per ms, along the stage axis
+
+    // Build tiles + minimap ------------------------------------------------
+    const tileNodes = [];
+    const miniNodes = [];
+
+    TILES.forEach((src, i) => {
+      const tile = document.createElement("div");
+      tile.className = "tile";
+      tile.style.setProperty("--delay", `${i * 60}ms`);
+      if (src) {
+        const img = new Image();
+        img.alt = "";
+        img.draggable = false;
+        img.decoding = "async";
+        img.addEventListener("load", () => img.classList.add("is-loaded"));
+        img.src = src;
+        tile.appendChild(img);
+        if (img.complete) img.classList.add("is-loaded");
+      }
+      stage.appendChild(tile);
+      tileNodes.push(tile);
+
+      const mini = document.createElement("button");
+      mini.type = "button";
+      mini.className = "mini-box";
+      mini.setAttribute("aria-label", `Go to image ${i + 1}`);
+      mini.addEventListener("click", () => goTo(i));
+      minimap.appendChild(mini);
+      miniNodes.push(mini);
+    });
+
+    requestAnimationFrame(() => requestAnimationFrame(() => stage.classList.add("is-ready")));
+
+    // Keep spacing in step with the responsive tile width -------------------
+    function measure() {
+      const w = tileNodes[0].offsetWidth || 290;
+      spacing = w * GAP_RATIO;
+      total = spacing * TILES.length;
+    }
+    window.addEventListener("resize", measure, { passive: true });
+    measure();
+
+    // Wrap a tile's offset from the centre into (-total/2, total/2]
+    function wrap(pos) {
+      pos %= total;
+      if (pos < -total / 2) pos += total;
+      if (pos > total / 2) pos -= total;
+      return pos;
+    }
+
+    function goTo(i) {
+      target = current + wrap(i * spacing - current);
+    }
+
+    // Input ----------------------------------------------------------------
+    stage.addEventListener("pointerdown", (e) => {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      isDragging = true;
+      velocity = 0;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      lastT = e.timeStamp;
+      stage.setPointerCapture(e.pointerId);
+    });
+
+    stage.addEventListener("pointermove", (e) => {
+      if (!isDragging) return;
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      const dt = Math.max(e.timeStamp - lastT, 1);
+      lastX = e.clientX;
+      lastY = e.clientY;
+      lastT = e.timeStamp;
+      const move = (dx * COS + dy * SIN) * DRAG_GAIN;
+      target -= move;
+      velocity = velocity * 0.6 + (-move / dt) * 0.4;
+    });
+
+    function endDrag(e) {
+      if (!isDragging) return;
+      isDragging = false;
+      if (stage.hasPointerCapture?.(e.pointerId)) stage.releasePointerCapture(e.pointerId);
+      // a pause before release means no fling
+      if (e.timeStamp - lastT < 80) target += velocity * FLING_MS;
+    }
+    stage.addEventListener("pointerup", endDrag);
+    stage.addEventListener("pointercancel", endDrag);
+
+    window.addEventListener("wheel", (e) => {
+      const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? window.innerHeight : 1;
+      const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      target += delta * unit * WHEEL_GAIN;
+    }, { passive: true });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key === "ArrowRight" || e.key === "ArrowDown") { target += spacing; }
+      else if (e.key === "ArrowLeft" || e.key === "ArrowUp") { target -= spacing; }
+      else return;
+      e.preventDefault();
+    });
+
+    // Render loop ----------------------------------------------------------
+    let prev = performance.now();
+    let shownIndex = -1;
+    const inView = new Array(TILES.length).fill(false);
+
+    function render(now) {
+      // everything is time-based, so 60/120/144 Hz screens all move the same
+      const dt = Math.min(now - prev, 64);
+      prev = now;
+      const k = dt / 16.667;
+
+      if (!isDragging) target += AUTO_SPEED * k;
+
+      const diff = target - current;
+      current += diff * (1 - Math.pow(1 - SMOOTHING, k));
+
+      const tilt = Math.max(-2, Math.min(2, diff * 0.006));
+      const halfView = window.innerWidth / 2 + tileNodes[0].offsetWidth;
+
+      let closest = 0;
+      let minDist = Infinity;
+
+      for (let i = 0; i < tileNodes.length; i++) {
+        const pos = wrap(i * spacing - current);
+        const x = pos * COS;
+        const y = pos * SIN;
+
+        tileNodes[i].style.transform =
+          `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) translate(-50%, -50%) rotate(${(ANGLE + tilt).toFixed(3)}deg)`;
+
+        const abs = Math.abs(pos);
+        if (abs < minDist) { minDist = abs; closest = i; }
+
+        const visible = Math.abs(x) < halfView;
+        if (visible !== inView[i]) {
+          inView[i] = visible;
+          miniNodes[i].classList.toggle("in-view", visible);
+        }
+      }
+
+      if (closest !== shownIndex) {
+        if (shownIndex >= 0) miniNodes[shownIndex].classList.remove("is-active");
+        miniNodes[closest].classList.add("is-active");
+        counter.textContent = `(${String(closest).padStart(2, "0")})`;
+        shownIndex = closest;
+      }
+
+      requestAnimationFrame(render);
+    }
+
+    requestAnimationFrame(render);
+  </script>
+</body>
+</html>

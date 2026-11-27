@@ -1,0 +1,8 @@
+# macOS
+.DS_Store
+
+# Legacy files from earlier drafts — not used by any page (kept locally, not published)
+/style.css
+/script.js
+/logo.png
+chronicles\ 

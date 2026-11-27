@@ -1,0 +1,65 @@
+/* ------------------------------------------------------------------
+   Off The Saddle — shared red-ball cursor (cursor.css + cursor.js)
+   One definition for every page, so the feel can be tuned in one place.
+   ------------------------------------------------------------------ */
+
+.red-cursor {
+  /* The wrapper is a zero-size point that only ever moves (translate3d).
+     The visible ball is its ::before, which only ever scales — so the ball
+     never triggers layout and its hover/press easing can't fight the
+     position updates. */
+  --ball: 18px;
+  --scale: 1;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 2147483647;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+  will-change: transform;
+}
+
+.red-cursor.is-visible {
+  opacity: 1;
+}
+
+.red-cursor::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--ball) / -2);
+  top: calc(var(--ball) / -2);
+  width: var(--ball);
+  height: var(--ball);
+  border-radius: 50%;
+  background: #ff3b3b;
+  transform: scale(var(--scale));
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.16s ease;
+  will-change: transform;
+}
+
+.red-cursor.is-hovering { --scale: 2; }
+.red-cursor.is-hovering::before { opacity: 0.88; }
+.red-cursor.is-down { --scale: 0.78; }
+.red-cursor.is-hovering.is-down { --scale: 1.65; }
+
+/* Only hide the system cursor once our ball is actually tracking the pointer
+   (cursor.js adds this class on the first mouse move) — if the script is
+   blocked or fails, the normal cursor is never taken away. */
+html.has-ots-cursor,
+html.has-ots-cursor * {
+  cursor: none !important;
+}
+
+/* Touch / coarse pointers never get the ball. */
+@media (pointer: coarse) {
+  .red-cursor { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .red-cursor,
+  .red-cursor::before { transition: none; }
+}
